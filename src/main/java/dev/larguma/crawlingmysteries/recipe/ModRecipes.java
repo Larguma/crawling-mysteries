@@ -18,6 +18,9 @@ public class ModRecipes {
   public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SmithingAwakeningRecipe>> SMITHING_AWAKENING = SERIALIZERS
       .register("smithing_awakening", SmithingAwakeningRecipe.Serializer::new);
 
+  public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ComponentShapedRecipe>> COMPONENT_SHAPED = SERIALIZERS
+      .register("component_shaped", ComponentShapedRecipe.Serializer::new);
+
   public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<GrindstoneGrindRecipe>> GRINDSTONE_GRIND = SERIALIZERS
       .register("grindstone_grind", GrindstoneGrindRecipe.Serializer::new);
 

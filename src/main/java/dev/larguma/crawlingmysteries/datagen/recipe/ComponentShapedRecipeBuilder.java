@@ -3,6 +3,7 @@ package dev.larguma.crawlingmysteries.datagen.recipe;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import dev.larguma.crawlingmysteries.recipe.ComponentShapedRecipe;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
@@ -17,13 +18,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.ItemLike;
 
 /**
  * Custom recipe builder that supports data components in results
- * For ingredients with components, use written by hand JSON
+ * and preserves input item components (sentience, names, etc.)
  */
 public class ComponentShapedRecipeBuilder implements RecipeBuilder {
   private final RecipeCategory category;
@@ -108,7 +108,7 @@ public class ComponentShapedRecipeBuilder implements RecipeBuilder {
     ItemStack resultStack = new ItemStack(this.result, this.count);
     resultStack.applyComponents(this.resultComponents);
 
-    ShapedRecipe recipe = new ShapedRecipe(
+    ComponentShapedRecipe recipe = new ComponentShapedRecipe(
         this.group == null ? "" : this.group,
         CraftingBookCategory.MISC,
         recipePattern,
