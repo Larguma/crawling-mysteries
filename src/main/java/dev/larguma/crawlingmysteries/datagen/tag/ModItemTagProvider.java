@@ -34,7 +34,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
         .add(ModItems.MUSIC_DISC_OST_02.get());
 
     tag(ModTags.Items.CAN_BE_SENTIENT)
-        .add(ModBlocks.BEER_MUG.asItem());
+        .add(ModBlocks.BEER_MUG.asItem())
+        .add(ModItems.LUCKY_HORSESHOE.get());
   }
 
 }

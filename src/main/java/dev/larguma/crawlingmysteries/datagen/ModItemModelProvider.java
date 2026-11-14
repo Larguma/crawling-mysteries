@@ -90,6 +90,18 @@ public class ModItemModelProvider extends ItemModelProvider {
         .texture("layer0", "item/lucky_horseshoe_tier_3");
     this.withExistingParent(ModItems.LUCKY_HORSESHOE.getId().toString() + "_tier_4", mcLoc("item/generated"))
         .texture("layer0", "item/lucky_horseshoe_tier_4");
+    this.withExistingParent(ModItems.LUCKY_HORSESHOE.getId().toString() + "_tier_1_eyes", mcLoc("item/generated"))
+        .texture("layer0", "item/lucky_horseshoe_tier_1")
+        .texture("layer1", "item/lucky_horseshoe_eyes");
+    this.withExistingParent(ModItems.LUCKY_HORSESHOE.getId().toString() + "_tier_2_eyes", mcLoc("item/generated"))
+        .texture("layer0", "item/lucky_horseshoe_tier_2")
+        .texture("layer1", "item/lucky_horseshoe_eyes");
+    this.withExistingParent(ModItems.LUCKY_HORSESHOE.getId().toString() + "_tier_3_eyes", mcLoc("item/generated"))
+        .texture("layer0", "item/lucky_horseshoe_tier_3")
+        .texture("layer1", "item/lucky_horseshoe_eyes");
+    this.withExistingParent(ModItems.LUCKY_HORSESHOE.getId().toString() + "_tier_4_eyes", mcLoc("item/generated"))
+        .texture("layer0", "item/lucky_horseshoe_tier_4")
+        .texture("layer1", "item/lucky_horseshoe_eyes");
     luckyHorseshoeWithTiers();
   }
 
@@ -97,6 +109,14 @@ public class ModItemModelProvider extends ItemModelProvider {
     // Create base model with Tier 1 texture
     ItemModelBuilder builder = withExistingParent("lucky_horseshoe", mcLoc("item/generated"))
         .texture("layer0", modLoc("item/lucky_horseshoe_tier_1"));
+
+    builder.override()
+        .predicate(modLoc("googly_eyes"), 1)
+        .model(getBuilder("lucky_horseshoe_tier_1_eyes")
+            .parent(new ModelFile.UncheckedModelFile(mcLoc("item/generated")))
+            .texture("layer0", modLoc("item/lucky_horseshoe_tier_1"))
+            .texture("layer1", modLoc("item/lucky_horseshoe_eyes")))
+        .end();
 
     // Add overrides for each tier
     builder.override()
@@ -107,6 +127,15 @@ public class ModItemModelProvider extends ItemModelProvider {
         .end();
 
     builder.override()
+        .predicate(modLoc("tier"), 2)
+        .predicate(modLoc("googly_eyes"), 1)
+        .model(getBuilder("lucky_horseshoe_tier_2_eyes")
+            .parent(new ModelFile.UncheckedModelFile(mcLoc("item/generated")))
+            .texture("layer0", modLoc("item/lucky_horseshoe_tier_2"))
+            .texture("layer1", modLoc("item/lucky_horseshoe_eyes")))
+        .end();
+
+    builder.override()
         .predicate(modLoc("tier"), 3)
         .model(getBuilder("lucky_horseshoe_tier_3")
             .parent(new ModelFile.UncheckedModelFile(mcLoc("item/generated")))
@@ -114,10 +143,28 @@ public class ModItemModelProvider extends ItemModelProvider {
         .end();
 
     builder.override()
+        .predicate(modLoc("tier"), 3)
+        .predicate(modLoc("googly_eyes"), 1)
+        .model(getBuilder("lucky_horseshoe_tier_3_eyes")
+            .parent(new ModelFile.UncheckedModelFile(mcLoc("item/generated")))
+            .texture("layer0", modLoc("item/lucky_horseshoe_tier_3"))
+            .texture("layer1", modLoc("item/lucky_horseshoe_eyes")))
+        .end();
+
+    builder.override()
         .predicate(modLoc("tier"), 4)
         .model(getBuilder("lucky_horseshoe_tier_4")
             .parent(new ModelFile.UncheckedModelFile(mcLoc("item/generated")))
             .texture("layer0", modLoc("item/lucky_horseshoe_tier_4")))
+        .end();
+
+    builder.override()
+        .predicate(modLoc("tier"), 4)
+        .predicate(modLoc("googly_eyes"), 1)
+        .model(getBuilder("lucky_horseshoe_tier_4_eyes")
+            .parent(new ModelFile.UncheckedModelFile(mcLoc("item/generated")))
+            .texture("layer0", modLoc("item/lucky_horseshoe_tier_4"))
+            .texture("layer1", modLoc("item/lucky_horseshoe_eyes")))
         .end();
   }
 }

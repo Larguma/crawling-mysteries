@@ -15,6 +15,11 @@
       "type": "crafting",
       "extra": "crawlingmysteries:lucky_horseshoe_upgrade_tier_2",
       "content": "§6Reforging at the Crafting Table§r\nSurround any tier horseshoe with 8 upgrade materials:\n• §a8 Emeralds:§r Tier 2 (75% negation)\n• §b8 Diamonds:§r Tier 3 (90% negation)\n• §58 Netherite Ingots:§r Tier 4 (100% immunity)\n\nAny tier can be directly upgraded into a higher tier."
+    },
+    {
+      "type": "item_showcase",
+      "extra": "crawlingmysteries:lucky_horseshoe[crawlingmysteries:googly_eyes=true]",
+      "content": "§6Awakened Horseshoe§r\nFused with an §5Awakened Eye§r and an §bEcho Shard§r at a smithing table, the horseshoe develops googly eyes and sentience.\n\nWhile worn, it gives the §aLuck§r effect. Landing from a high fall unleashes a §6Shockwave§r that knocks back and damages surrounding enemies while buffing the wearer."
     }
   ]
 }

@@ -63,18 +63,19 @@ public class SmithingAwakeningRecipe extends SmithingTransformRecipe {
   }
 
   public static class Serializer implements RecipeSerializer<SmithingAwakeningRecipe> {
-    public static final MapCodec<SmithingAwakeningRecipe> RECORD_CODEC = RecordCodecBuilder.mapCodec(instance -> instance
-        .group(
-            Ingredient.CODEC.fieldOf("template").forGetter(r -> r.templateIngredient),
-            Ingredient.CODEC.fieldOf("base").forGetter(r -> r.baseIngredient),
-            Ingredient.CODEC.fieldOf("addition").forGetter(r -> r.additionIngredient))
-        .apply(instance, SmithingAwakeningRecipe::new));
+    public static final MapCodec<SmithingAwakeningRecipe> RECORD_CODEC = RecordCodecBuilder
+        .mapCodec(instance -> instance
+            .group(
+                Ingredient.CODEC.fieldOf("template").forGetter(SmithingAwakeningRecipe::getTemplateIngredient),
+                Ingredient.CODEC.fieldOf("base").forGetter(SmithingAwakeningRecipe::getBaseIngredient),
+                Ingredient.CODEC.fieldOf("addition").forGetter(SmithingAwakeningRecipe::getAdditionIngredient))
+            .apply(instance, SmithingAwakeningRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SmithingAwakeningRecipe> STREAM_CODEC = StreamCodec
         .composite(
-            Ingredient.CONTENTS_STREAM_CODEC, r -> r.templateIngredient,
-            Ingredient.CONTENTS_STREAM_CODEC, r -> r.baseIngredient,
-            Ingredient.CONTENTS_STREAM_CODEC, r -> r.additionIngredient,
+            Ingredient.CONTENTS_STREAM_CODEC, SmithingAwakeningRecipe::getTemplateIngredient,
+            Ingredient.CONTENTS_STREAM_CODEC, SmithingAwakeningRecipe::getBaseIngredient,
+            Ingredient.CONTENTS_STREAM_CODEC, SmithingAwakeningRecipe::getAdditionIngredient,
             SmithingAwakeningRecipe::new);
 
     @Override

@@ -1,6 +1,7 @@
 package dev.larguma.crawlingmysteries.event;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -10,6 +11,7 @@ import dev.larguma.crawlingmysteries.data.ModDataAttachments;
 import dev.larguma.crawlingmysteries.data.ModDataComponents;
 import dev.larguma.crawlingmysteries.data.custom.HorseshoeDataComponent;
 import dev.larguma.crawlingmysteries.item.ModItems;
+import dev.larguma.crawlingmysteries.item.helper.ItemDataHelper;
 import dev.larguma.crawlingmysteries.item.helper.ItemHelper;
 import dev.larguma.crawlingmysteries.networking.packet.TavernMusicPacket;
 import dev.larguma.crawlingmysteries.recipe.GrindstoneGrindRecipe;
@@ -27,15 +29,21 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
@@ -140,6 +148,73 @@ public class ModPlayerEvents {
       }
     } else {
       event.setNewDamage(0);
+    }
+  }
+
+  @SubscribeEvent
+  public static void onLivingFall(LivingFallEvent event) {
+    if (!(event.getEntity() instanceof Player player)) {
+      return;
+    }
+
+    if (player.level().isClientSide) {
+      return;
+    }
+
+    ItemStack horseshoe = ItemHelper.findEquippedTrinket(player, ModItems.LUCKY_HORSESHOE.get());
+    if (horseshoe.isEmpty() || !ItemDataHelper.isSentient(horseshoe)) {
+      return;
+    }
+
+    if (event.getDistance() >= 3.0F) {
+      triggerHorseshoeShockwave(player, horseshoe, event.getDistance());
+    }
+  }
+
+  private static void triggerHorseshoeShockwave(Player player, ItemStack horseshoe, float distance) {
+    Level level = player.level();
+    if (level.isClientSide || !(level instanceof ServerLevel serverLevel)) {
+      return;
+    }
+
+    HorseshoeDataComponent component = horseshoe.get(ModDataComponents.HORSESHOE_TIER.get());
+    int tier = component != null ? component.tier() : 1;
+
+    player
+        .addEffect(new MobEffectInstance(MobEffects.LUCK, 200 + tier * 100, Math.min(2, tier - 1), false, true, true));
+
+    double radius = 3.0 + tier * 0.75;
+    float shockDamage = Math.min(20.0F, (distance - 2.0F) * 1.5F + tier * 2.0F);
+
+    // ring of clouds and explosion poof
+    for (int i = 0; i < 36; i++) {
+      double angle = Math.toRadians(i * 10.0);
+      double rx = Math.cos(angle) * (radius * 0.8);
+      double rz = Math.sin(angle) * (radius * 0.8);
+      serverLevel.sendParticles(ParticleTypes.CLOUD,
+          player.getX() + rx, player.getY() + 0.1, player.getZ() + rz,
+          1, rx * 0.1, 0.05, rz * 0.1, 0.05);
+    }
+    serverLevel.sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 0.2, player.getZ(), 2, 0.2, 0.1,
+        0.2, 0.0);
+
+    level.playSound(null, player.getX(), player.getY(), player.getZ(),
+        SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.7F, 1.4F);
+
+    List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
+        player.getBoundingBox().inflate(radius, 2.0, radius),
+        e -> e != player && e.isAlive() && !player.isAlliedTo(e));
+
+    DamageSource damageSource = level.damageSources().playerAttack(player);
+    for (LivingEntity target : targets) {
+      Vec3 diff = target.position().subtract(player.position());
+      double dist = diff.horizontalDistance();
+      if (dist <= radius) {
+        Vec3 knockbackDir = dist > 0.001 ? new Vec3(diff.x / dist, 0.4, diff.z / dist) : new Vec3(0, 0.5, 0);
+        target.hurt(damageSource, shockDamage);
+        target.setDeltaMovement(target.getDeltaMovement().add(knockbackDir.scale(0.8 + tier * 0.2)));
+        target.hasImpulse = true;
+      }
     }
   }
 

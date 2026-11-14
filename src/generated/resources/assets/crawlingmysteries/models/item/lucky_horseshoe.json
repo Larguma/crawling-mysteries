@@ -2,8 +2,21 @@
   "parent": "minecraft:item/generated",
   "overrides": [
     {
+      "model": "crawlingmysteries:item/lucky_horseshoe_tier_1_eyes",
+      "predicate": {
+        "crawlingmysteries:googly_eyes": 1.0
+      }
+    },
+    {
       "model": "crawlingmysteries:item/lucky_horseshoe_tier_2",
       "predicate": {
+        "crawlingmysteries:tier": 2.0
+      }
+    },
+    {
+      "model": "crawlingmysteries:item/lucky_horseshoe_tier_2_eyes",
+      "predicate": {
+        "crawlingmysteries:googly_eyes": 1.0,
         "crawlingmysteries:tier": 2.0
       }
     },
@@ -14,8 +27,22 @@
       }
     },
     {
+      "model": "crawlingmysteries:item/lucky_horseshoe_tier_3_eyes",
+      "predicate": {
+        "crawlingmysteries:googly_eyes": 1.0,
+        "crawlingmysteries:tier": 3.0
+      }
+    },
+    {
       "model": "crawlingmysteries:item/lucky_horseshoe_tier_4",
       "predicate": {
+        "crawlingmysteries:tier": 4.0
+      }
+    },
+    {
+      "model": "crawlingmysteries:item/lucky_horseshoe_tier_4_eyes",
+      "predicate": {
+        "crawlingmysteries:googly_eyes": 1.0,
         "crawlingmysteries:tier": 4.0
       }
     }

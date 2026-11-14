@@ -96,6 +96,12 @@
 - [ ] better animations
 - [ ] ranged attacks
 
+### Cute critter (find name)
+
+spawn in caves and disappear after a while
+
+- [ ] cute critter sounds
+
 ## Gameplay ideas
 
 ### Sentience

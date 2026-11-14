@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "crawlingmysteries:item/lucky_horseshoe_tier_3",
+    "layer1": "crawlingmysteries:item/lucky_horseshoe_eyes"
+  }
+}
