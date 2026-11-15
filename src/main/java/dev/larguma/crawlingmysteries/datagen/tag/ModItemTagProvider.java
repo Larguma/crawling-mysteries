@@ -12,6 +12,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -35,7 +36,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
     tag(ModTags.Items.CAN_BE_SENTIENT)
         .add(ModBlocks.BEER_MUG.asItem())
-        .add(ModItems.LUCKY_HORSESHOE.get());
+        .add(ModItems.LUCKY_HORSESHOE.get())
+        .add(Items.SHIELD);
   }
 
 }

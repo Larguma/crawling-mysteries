@@ -32,9 +32,13 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -44,6 +48,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
@@ -78,6 +83,92 @@ public class ModPlayerEvents {
       insideTavernMap.put(player.getUUID(), insideTavern);
       PacketDistributor.sendToPlayer(player, new TavernMusicPacket(insideTavern));
     }
+
+    checkSentientIntroductions(player);
+  }
+
+  private static void checkSentientIntroductions(ServerPlayer player) {
+    for (ItemStack stack : player.getInventory().items) {
+      if (!stack.isEmpty() && ItemDataHelper.isSentient(stack)) {
+        ItemDataHelper.introduce(stack, player);
+      }
+    }
+    for (ItemStack stack : player.getInventory().offhand) {
+      if (!stack.isEmpty() && ItemDataHelper.isSentient(stack)) {
+        ItemDataHelper.introduce(stack, player);
+      }
+    }
+  }
+
+  @SubscribeEvent
+  public static void onShieldBlock(LivingShieldBlockEvent event) {
+    LivingEntity blocker = event.getEntity();
+    if (blocker.level().isClientSide()) {
+      return;
+    }
+
+    ItemStack shield = blocker.getUseItem();
+    if (shield.isEmpty() || !shield.is(Items.SHIELD) || !ItemDataHelper.isSentient(shield)) {
+      return;
+    }
+
+    if (blocker.getTicksUsingItem() <= 15) {
+      triggerShieldParry(blocker, event.getDamageSource());
+    }
+  }
+
+  private static void triggerShieldParry(LivingEntity blocker, DamageSource damageSource) {
+    Level level = blocker.level();
+    if (level.isClientSide || !(level instanceof ServerLevel serverLevel)) {
+      return;
+    }
+
+    Entity directEntity = damageSource.getDirectEntity();
+    Entity trueSource = damageSource.getEntity();
+
+    if (directEntity instanceof Projectile projectile) {
+      Vec3 motion = projectile.getDeltaMovement();
+      projectile.setDeltaMovement(motion.scale(-1.2));
+      projectile.setOwner(blocker);
+      projectile.hurtMarked = true;
+    }
+
+    if (trueSource instanceof LivingEntity attacker && attacker != blocker) {
+      attacker.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6, false, true, true));
+
+      attacker.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 40, 1, false, true, true));
+      attacker.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, true, true));
+
+      if (attacker instanceof Mob mob) {
+        mob.setTarget(null);
+        mob.getNavigation().stop();
+      }
+
+      Vec3 diff = attacker.position().subtract(blocker.position());
+      double dist = diff.horizontalDistance();
+      Vec3 push = dist > 0.001 ? new Vec3(diff.x / dist * 0.7, 0.25, diff.z / dist * 0.7) : new Vec3(0, 0.3, 0);
+      attacker.setDeltaMovement(attacker.getDeltaMovement().add(push));
+      attacker.hasImpulse = true;
+
+      attacker.igniteForSeconds(2);
+    }
+
+    // Soulfire flash
+    Vec3 look = blocker.getLookAngle();
+    Vec3 center = blocker.getEyePosition().add(look.scale(0.8));
+
+    serverLevel.sendParticles(ParticleTypes.FLASH, center.x, center.y - 0.2, center.z, 2, 0.0, 0.0, 0.0, 0.0);
+    serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, center.x, center.y - 0.2, center.z, 25, 0.25, 0.25, 0.25,
+        0.08);
+    serverLevel.sendParticles(ParticleTypes.SOUL, center.x, center.y - 0.2, center.z, 12, 0.2, 0.2, 0.2, 0.04);
+    serverLevel.sendParticles(ParticleTypes.SMOKE, center.x, center.y - 0.2, center.z, 10, 0.2, 0.2, 0.2, 0.02);
+
+    level.playSound(null, blocker.getX(), blocker.getY(), blocker.getZ(),
+        SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.2F, 1.6F);
+    level.playSound(null, blocker.getX(), blocker.getY(), blocker.getZ(),
+        SoundEvents.SOUL_ESCAPE.value(), SoundSource.PLAYERS, 1.2F, 1.2F);
+    level.playSound(null, blocker.getX(), blocker.getY(), blocker.getZ(),
+        SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.8F, 1.5F);
   }
 
   @SubscribeEvent

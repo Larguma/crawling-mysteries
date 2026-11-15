@@ -7,6 +7,7 @@ import dev.larguma.crawlingmysteries.item.ModItems;
 import dev.larguma.crawlingmysteries.item.helper.ItemDataHelper;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 public class ItemProperty {
@@ -23,6 +24,11 @@ public class ItemProperty {
 
       ItemProperties.register(
           ModItems.LUCKY_HORSESHOE.get(),
+          ResourceLocation.fromNamespaceAndPath(CrawlingMysteries.MOD_ID, "googly_eyes"),
+          (stack, level, entity, seed) -> ItemDataHelper.isSentient(stack) ? 1.0F : 0.0F);
+
+      ItemProperties.register(
+          Items.SHIELD,
           ResourceLocation.fromNamespaceAndPath(CrawlingMysteries.MOD_ID, "googly_eyes"),
           (stack, level, entity, seed) -> ItemDataHelper.isSentient(stack) ? 1.0F : 0.0F);
     });

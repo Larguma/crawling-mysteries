@@ -12,12 +12,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
@@ -25,14 +23,6 @@ public class LuckyHorseshoe extends Item implements ICurioItem {
 
   public LuckyHorseshoe() {
     super(new Item.Properties().stacksTo(1).component(ModDataComponents.HORSESHOE_TIER, new HorseshoeDataComponent(1)));
-  }
-
-  @Override
-  public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-    if (!level.isClientSide && entity instanceof ServerPlayer serverPlayer && ItemDataHelper.isSentient(stack)) {
-      ItemDataHelper.introduce(stack, serverPlayer);
-    }
-    super.inventoryTick(stack, level, entity, slotId, isSelected);
   }
 
   @Override
@@ -66,10 +56,8 @@ public class LuckyHorseshoe extends Item implements ICurioItem {
       }
       if (ItemDataHelper.isSentient(stack)) {
         tooltipComponents.add(Component.translatable("tooltip.crawlingmysteries.blank"));
-        tooltipComponents.add(Component.translatable("item.crawlingmysteries.lucky_horseshoe.tooltip.sentient")
-            .withStyle(ChatFormatting.GREEN));
-        tooltipComponents.add(Component.translatable("item.crawlingmysteries.lucky_horseshoe.tooltip.sentient_effect")
-            .withStyle(ChatFormatting.AQUA));
+        tooltipComponents.add(Component.translatable("item.crawlingmysteries.lucky_horseshoe.tooltip.sentient"));
+        tooltipComponents.add(Component.translatable("item.crawlingmysteries.lucky_horseshoe.tooltip.sentient_effect"));
       }
     } else {
       tooltipComponents.add(Component.translatable("tooltip.crawlingmysteries.press_shift"));

@@ -1,0 +1,20 @@
+{
+  "id": "shield",
+  "category": "items",
+  "title": "Aegis of the Watchers",
+  "subtitle": "Awakened bulwark",
+  "icon_item": "minecraft:shield",
+  "unlock_condition": "HAS_AWAKENED_EYE",
+  "pages": [
+    {
+      "type": "item_showcase",
+      "extra": "minecraft:shield[crawlingmysteries:googly_eyes=true]",
+      "content": "A shield brought to life through the resonance of an Awakened Eye. A vigilant eye opens across its face, silently tracking threats in your blind spots.\n\n§6Timed Parries§r\nRaising your guard right before an incoming blow lands (within half a second) triggers a reactive §bParry§r. The central eye flares with a burst of soulfire:\n• §bMelee Attackers:§r Pushed backward, ignited in soulfire, and crippled for 2 seconds with blindness, weakness, and heavy disorientation—breaking their attack focus.\n• §bProjectiles:§r Deflected back toward whoever fired them."
+    },
+    {
+      "type": "crafting",
+      "extra": "crawlingmysteries:awakening_recipe",
+      "content": "§6Awakening at the Smithing Table§r\n\nCombine an §bEcho Shard§r (Template), any standard §fShield§r (Base), and an §5Awakened Eye§r (Addition) to awaken the shield's defensive instincts."
+    }
+  ]
+}

@@ -10,10 +10,7 @@
     ```java
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-      if (!level.isClientSide && entity instanceof ServerPlayer serverPlayer && ItemDataHelper.isSentient(stack)) {
-        ItemDataHelper.introduce(stack, serverPlayer);
-      }
-      super.inventoryTick(stack, level, entity, slotId, isSelected);
+      // handeled by `src/main/java/dev/larguma/crawlingmysteries/event/ModPlayerEvents.java`
     }
 
     @Override

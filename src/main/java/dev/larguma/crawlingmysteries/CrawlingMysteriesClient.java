@@ -5,12 +5,16 @@ import dev.larguma.crawlingmysteries.client.ModBlockRenderers;
 import dev.larguma.crawlingmysteries.client.ModEntityRenderers;
 import dev.larguma.crawlingmysteries.client.gui.BetterToastOverlay;
 import dev.larguma.crawlingmysteries.client.gui.PassiveSpellHudOverlay;
+import dev.larguma.crawlingmysteries.client.item.AwakenedShieldRenderer;
 import dev.larguma.crawlingmysteries.client.item.ItemProperty;
 import dev.larguma.crawlingmysteries.client.screen.AlchemicalDistilleryScreen;
 import dev.larguma.crawlingmysteries.particle.ModParticles;
 import dev.larguma.crawlingmysteries.particle.custom.BeerFlowParticle;
 import dev.larguma.crawlingmysteries.particle.custom.SoulSuckleParticles;
 import dev.larguma.crawlingmysteries.screen.ModMenuTypes;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -21,6 +25,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -53,6 +59,23 @@ public class CrawlingMysteriesClient {
   @SubscribeEvent
   public static void registerMenuScreens(RegisterMenuScreensEvent event) {
     event.register(ModMenuTypes.ALCHEMICAL_DISTILLERY_MENU.get(), AlchemicalDistilleryScreen::new);
+  }
+
+  @SubscribeEvent
+  public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+    event.registerItem(new IClientItemExtensions() {
+      private AwakenedShieldRenderer renderer;
+
+      @Override
+      public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+        if (renderer == null) {
+          renderer = new AwakenedShieldRenderer(
+              Minecraft.getInstance().getBlockEntityRenderDispatcher(),
+              Minecraft.getInstance().getEntityModels());
+        }
+        return renderer;
+      }
+    }, Items.SHIELD);
   }
 
   @SubscribeEvent
