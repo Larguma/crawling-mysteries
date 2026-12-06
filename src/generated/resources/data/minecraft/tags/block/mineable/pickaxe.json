@@ -1,5 +1,9 @@
 {
   "values": [
-    "crawlingmysteries:mysterious_stone"
+    "crawlingmysteries:mysterious_stone",
+    "crawlingmysteries:cooking_altar_tier_1",
+    "crawlingmysteries:cooking_altar_tier_2",
+    "crawlingmysteries:oculus_lens",
+    "crawlingmysteries:watcher_lectern"
   ]
 }

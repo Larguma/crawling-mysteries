@@ -8,6 +8,7 @@ import dev.larguma.crawlingmysteries.client.gui.PassiveSpellHudOverlay;
 import dev.larguma.crawlingmysteries.client.item.AwakenedShieldRenderer;
 import dev.larguma.crawlingmysteries.client.item.ItemProperty;
 import dev.larguma.crawlingmysteries.client.screen.AlchemicalDistilleryScreen;
+import dev.larguma.crawlingmysteries.client.screen.WatcherStorageScreen;
 import dev.larguma.crawlingmysteries.particle.ModParticles;
 import dev.larguma.crawlingmysteries.particle.custom.BeerFlowParticle;
 import dev.larguma.crawlingmysteries.particle.custom.SoulSuckleParticles;
@@ -59,6 +60,7 @@ public class CrawlingMysteriesClient {
   @SubscribeEvent
   public static void registerMenuScreens(RegisterMenuScreensEvent event) {
     event.register(ModMenuTypes.ALCHEMICAL_DISTILLERY_MENU.get(), AlchemicalDistilleryScreen::new);
+    event.register(ModMenuTypes.WATCHER_STORAGE_MENU.get(), WatcherStorageScreen::new);
   }
 
   @SubscribeEvent

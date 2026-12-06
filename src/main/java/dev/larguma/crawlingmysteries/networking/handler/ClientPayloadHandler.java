@@ -4,12 +4,16 @@ import dev.larguma.crawlingmysteries.client.gui.BetterToastOverlay;
 import dev.larguma.crawlingmysteries.client.screen.CrypticCodexScreen;
 import dev.larguma.crawlingmysteries.client.sound.MusicHandler;
 import dev.larguma.crawlingmysteries.client.spell.ClientSpellCooldownManager;
+import dev.larguma.crawlingmysteries.client.storage.ClientWatcherHighlightManager;
 import dev.larguma.crawlingmysteries.codex.CodexUnlockManager;
 import dev.larguma.crawlingmysteries.networking.packet.BetterToastPacket;
 import dev.larguma.crawlingmysteries.networking.packet.SpellCooldownSyncPacket;
 import dev.larguma.crawlingmysteries.networking.packet.SyncUnlockedEntriesPacket;
 import dev.larguma.crawlingmysteries.networking.packet.TavernMusicPacket;
 import dev.larguma.crawlingmysteries.networking.packet.TotemAnimationPacket;
+import dev.larguma.crawlingmysteries.networking.packet.WatcherHighlightPacket;
+import dev.larguma.crawlingmysteries.networking.packet.WatcherStorageSyncPacket;
+import dev.larguma.crawlingmysteries.screen.custom.WatcherStorageMenu;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -65,5 +69,19 @@ public class ClientPayloadHandler {
 
   public static void handleTavernMusic(final TavernMusicPacket packet, final IPayloadContext context) {
     context.enqueueWork(() -> MusicHandler.setInsideTavern(packet.insideTavern()));
+  }
+
+  public static void handleWatcherStorageSync(final WatcherStorageSyncPacket packet, final IPayloadContext context) {
+    context.enqueueWork(() -> {
+      Minecraft mc = Minecraft.getInstance();
+      if (mc.player != null && mc.player.containerMenu instanceof WatcherStorageMenu menu
+          && menu.containerId == packet.containerId()) {
+        menu.applyClientSync(packet.containerCount(), packet.nodeCount(), packet.entries());
+      }
+    });
+  }
+
+  public static void handleWatcherHighlight(final WatcherHighlightPacket packet, final IPayloadContext context) {
+    context.enqueueWork(() -> ClientWatcherHighlightManager.setHighlights(packet.positions(), packet.durationTicks()));
   }
 }

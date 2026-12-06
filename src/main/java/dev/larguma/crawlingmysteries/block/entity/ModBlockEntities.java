@@ -8,7 +8,9 @@ import dev.larguma.crawlingmysteries.block.entity.custom.BeerKegBlockEntity;
 import dev.larguma.crawlingmysteries.block.entity.custom.BeerMugBlockEntity;
 import dev.larguma.crawlingmysteries.block.entity.custom.CookingAltarTier1BlockEntity;
 import dev.larguma.crawlingmysteries.block.entity.custom.CookingAltarTier2BlockEntity;
+import dev.larguma.crawlingmysteries.block.entity.custom.OculusLensBlockEntity;
 import dev.larguma.crawlingmysteries.block.entity.custom.TombstoneBlockEntity;
+import dev.larguma.crawlingmysteries.block.entity.custom.WatcherLecternBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -35,6 +37,14 @@ public class ModBlockEntities {
   public static final Supplier<BlockEntityType<CookingAltarTier2BlockEntity>> COOKING_ALTAR_TIER_2_BE = BLOCK_ENTITIES
       .register("cooking_altar_tier_2_be", () -> BlockEntityType.Builder.of(
           CookingAltarTier2BlockEntity::new, ModBlocks.COOKING_ALTAR_TIER_2.get())
+          .build(null));
+  public static final Supplier<BlockEntityType<OculusLensBlockEntity>> OCULUS_LENS_BE = BLOCK_ENTITIES
+      .register("oculus_lens_be", () -> BlockEntityType.Builder.of(
+          OculusLensBlockEntity::new, ModBlocks.OCULUS_LENS.get())
+          .build(null));
+  public static final Supplier<BlockEntityType<WatcherLecternBlockEntity>> WATCHER_LECTERN_BE = BLOCK_ENTITIES
+      .register("watcher_lectern_be", () -> BlockEntityType.Builder.of(
+          WatcherLecternBlockEntity::new, ModBlocks.WATCHER_LECTERN.get())
           .build(null));
 
   public static void register(IEventBus eventBus) {

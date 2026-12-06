@@ -12,6 +12,9 @@ import dev.larguma.crawlingmysteries.networking.packet.SyncUnlockedEntriesPacket
 import dev.larguma.crawlingmysteries.networking.packet.TavernMusicPacket;
 import dev.larguma.crawlingmysteries.networking.packet.TotemAnimationPacket;
 import dev.larguma.crawlingmysteries.networking.packet.UnlockCodexEntryPacket;
+import dev.larguma.crawlingmysteries.networking.packet.WatcherHighlightPacket;
+import dev.larguma.crawlingmysteries.networking.packet.WatcherStorageActionPacket;
+import dev.larguma.crawlingmysteries.networking.packet.WatcherStorageSyncPacket;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -38,6 +41,10 @@ public class PayloadHandlersEvents {
         DistilleryActionPacket.PAYLOAD_TYPE,
         DistilleryActionPacket.STREAM_CODEC,
         ServerPayloadHandler::handleDistilleryAction);
+    registrar.playToServer(
+        WatcherStorageActionPacket.PAYLOAD_TYPE,
+        WatcherStorageActionPacket.STREAM_CODEC,
+        ServerPayloadHandler::handleWatcherStorageAction);
     registrar.playToClient(
         SpellCooldownSyncPacket.PAYLOAD_TYPE,
         SpellCooldownSyncPacket.STREAM_CODEC,
@@ -58,5 +65,13 @@ public class PayloadHandlersEvents {
         TavernMusicPacket.PAYLOAD_TYPE,
         TavernMusicPacket.STREAM_CODEC,
         ClientPayloadHandler::handleTavernMusic);
+    registrar.playToClient(
+        WatcherStorageSyncPacket.PAYLOAD_TYPE,
+        WatcherStorageSyncPacket.STREAM_CODEC,
+        ClientPayloadHandler::handleWatcherStorageSync);
+    registrar.playToClient(
+        WatcherHighlightPacket.PAYLOAD_TYPE,
+        WatcherHighlightPacket.STREAM_CODEC,
+        ClientPayloadHandler::handleWatcherHighlight);
   }
 }

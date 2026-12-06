@@ -16,11 +16,33 @@ public class ConfigClient {
     CLIENT_SPEC = pair.getRight();
   }
 
+  public enum WatcherSortMode {
+    COUNT("∑"),
+    NAME("A"),
+    MOD("@");
+
+    private final String symbol;
+
+    WatcherSortMode(String symbol) {
+      this.symbol = symbol;
+    }
+
+    public String symbol() {
+      return this.symbol;
+    }
+
+    public WatcherSortMode next() {
+      WatcherSortMode[] values = values();
+      return values[(this.ordinal() + 1) % values.length];
+    }
+  }
+
   public static class Client {
 
     public final ModConfigSpec.BooleanValue renderTrinkets;
     public final ModConfigSpec.BooleanValue renderPassiveSpellHud;
     public final ModConfigSpec.BooleanValue renderScreenAnimations;
+    public final ModConfigSpec.EnumValue<WatcherSortMode> watcherSortMode;
 
     Client(ModConfigSpec.Builder builder) {
 
@@ -42,6 +64,11 @@ public class ConfigClient {
           .comment(" Whether screen animations should be rendered")
           .translation(CONFIG_PREFIX + ".render_screen_animations")
           .define("render_screen_animations", true);
+
+      watcherSortMode = builder
+          .comment(" Last selected sort mode for the Watcher storage screen")
+          .translation(CONFIG_PREFIX + ".watcher_sort_mode")
+          .defineEnum("watcher_sort_mode", WatcherSortMode.COUNT);
     }
   }
 }

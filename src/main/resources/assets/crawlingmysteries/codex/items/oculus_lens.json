@@ -1,0 +1,21 @@
+{
+  "id": "oculus_lens",
+  "category": "items",
+  "title": "Oculus Lens",
+  "subtitle": "All-seeing storage node",
+  "icon_item": "crawlingmysteries:oculus_lens",
+  "icon": "textures/block/oculus_lens.png",
+  "unlock_condition": "HAS_AWAKENED_EYE",
+  "pages": [
+    {
+      "type": "item_showcase",
+      "extra": "crawlingmysteries:oculus_lens",
+      "content": "A living lens mounted to walls, ceilings, or floors. No wires or pipes are needed—its gaze catalogs every container it can §bphysically see§r within 16 blocks.\n\n§6Line of Sight & Chaining§r\n• Solid blocks obstruct its vision, while §bglass, panes, slabs, and other transparent blocks§r let its gaze pass through.\n• Any other §5Oculus Lens§r or §5Watcher's Lectern§r within sight automatically links into a shared network.\n• §eShift + Right-Click§r to pulse spectral beams toward every container and lens it sees."
+    },
+    {
+      "type": "crafting",
+      "extra": "crawlingmysteries:oculus_lens",
+      "content": "Forged from glass, Echo Shards, Cobbled Deepslate, and an §5Awakened Eye§r."
+    }
+  ]
+}

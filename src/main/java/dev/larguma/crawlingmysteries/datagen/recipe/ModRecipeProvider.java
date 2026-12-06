@@ -100,6 +100,30 @@ public class ModRecipeProvider extends RecipeProvider {
         .unlockedBy("has_stick", has(Items.STICK))
         .save(recipeOutput);
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.OCULUS_LENS.get(), 2)
+        .define('G', Tags.Items.GLASS_BLOCKS)
+        .define('S', Items.ECHO_SHARD)
+        .define('E', ModItems.AWAKENED_EYE.get())
+        .define('D', Items.COBBLED_DEEPSLATE)
+        .pattern(" G ")
+        .pattern("SES")
+        .pattern("DDD")
+        .unlockedBy("has_awakened_eye", has(ModItems.AWAKENED_EYE.get()))
+        .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+        .save(recipeOutput);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WATCHER_LECTERN.get())
+        .define('S', Items.ECHO_SHARD)
+        .define('E', ModItems.AWAKENED_EYE.get())
+        .define('L', Items.LECTERN)
+        .define('M', ModBlocks.MYSTERIOUS_STONE.get())
+        .pattern("SES")
+        .pattern(" L ")
+        .pattern("MMM")
+        .unlockedBy("has_awakened_eye", has(ModItems.AWAKENED_EYE.get()))
+        .unlockedBy("has_mysterious_stone", has(ModBlocks.MYSTERIOUS_STONE.get()))
+        .save(recipeOutput);
+
     SmithingAwakeningRecipeBuilder.smithing(
         Ingredient.of(Items.ECHO_SHARD),
         Ingredient.of(ModTags.Items.CAN_BE_SENTIENT),

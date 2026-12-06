@@ -36,6 +36,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     dropSelf(ModBlocks.BEER_KEG.get());
     dropSelf(ModBlocks.COOKING_ALTAR_TIER_1.get());
     dropSelf(ModBlocks.COOKING_ALTAR_TIER_2.get());
+    dropSelf(ModBlocks.OCULUS_LENS.get());
+    dropSelf(ModBlocks.WATCHER_LECTERN.get());
   }
 
   @Override
@@ -50,7 +52,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                 .include(DataComponents.BLOCK_ENTITY_DATA))
             .apply(
                 List.of(2, 3, 4),
-                count -> SetItemCountFunction.setCount(ConstantValue.exactly(count.intValue()))
+                count -> SetItemCountFunction.setCount(ConstantValue.exactly(count.floatValue()))
                     .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
                         StatePropertiesPredicate.Builder.properties().hasProperty(BeerMugBlock.MUGS,
                             count.intValue())))))));

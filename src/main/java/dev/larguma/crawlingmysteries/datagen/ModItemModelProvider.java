@@ -33,6 +33,8 @@ public class ModItemModelProvider extends ItemModelProvider {
     this.withExistingParent(ModBlocks.BEER_KEG.getId().toString(), modLoc("block/beer_keg"));
     this.withExistingParent(ModBlocks.COOKING_ALTAR_TIER_1.getId().toString(), modLoc("block/cooking_altar_tier_1"));
     this.withExistingParent(ModBlocks.COOKING_ALTAR_TIER_2.getId().toString(), modLoc("block/cooking_altar_tier_2"));
+    this.withExistingParent(ModBlocks.OCULUS_LENS.getId().toString(), modLoc("block/oculus_lens"));
+    this.withExistingParent(ModBlocks.WATCHER_LECTERN.getId().toString(), modLoc("block/watcher_lectern"));
 
     this.withExistingParent(ModItems.CRYPTIC_EYE.getId().toString() + "_2d", mcLoc("item/generated"))
         .texture("layer0", "item/cryptic_eye_2d");

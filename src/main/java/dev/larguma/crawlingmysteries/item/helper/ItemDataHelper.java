@@ -19,9 +19,7 @@ public final class ItemDataHelper {
    * Gets the enabled state, defaults to false if not set.
    */
   public static boolean isEnabled(ItemStack stack) {
-    if (!stack.has(ModDataComponents.ENABLED))
-      stack.set(ModDataComponents.ENABLED, false);
-    return stack.get(ModDataComponents.ENABLED);
+    return stack.getOrDefault(ModDataComponents.ENABLED, false);
   }
 
   /**
@@ -48,9 +46,7 @@ public final class ItemDataHelper {
    * @return The spell stage, defaults to 0 if not set.
    */
   public static int getSpellStage(ItemStack stack) {
-    if (!stack.has(ModDataComponents.SPELL_STAGE))
-      stack.set(ModDataComponents.SPELL_STAGE, 0);
-    return stack.get(ModDataComponents.SPELL_STAGE);
+    return stack.getOrDefault(ModDataComponents.SPELL_STAGE, 0);
   }
 
   /**
@@ -79,9 +75,7 @@ public final class ItemDataHelper {
    * @return The attunement value, defaults to 0 if not set.
    */
   public static float getAttunement(ItemStack stack) {
-    if (!stack.has(ModDataComponents.ATTUNEMENT))
-      stack.set(ModDataComponents.ATTUNEMENT, 0F);
-    return stack.get(ModDataComponents.ATTUNEMENT);
+    return stack.getOrDefault(ModDataComponents.ATTUNEMENT, 0F);
   }
 
   /**
@@ -110,25 +104,25 @@ public final class ItemDataHelper {
    * Checks if the item is sentient.
    */
   public static boolean isSentient(ItemStack stack) {
-    if (!stack.has(ModDataComponents.GOOGLY_EYES))
-      stack.set(ModDataComponents.GOOGLY_EYES, false);
-    return stack.get(ModDataComponents.GOOGLY_EYES);
+    return stack.getOrDefault(ModDataComponents.GOOGLY_EYES, false);
   }
 
   /**
    * Sets the sentience state of the item.
    */
   public static void setSentient(ItemStack stack, boolean sentient) {
-    stack.set(ModDataComponents.GOOGLY_EYES, sentient);
+    if (sentient) {
+      stack.set(ModDataComponents.GOOGLY_EYES, true);
+    } else {
+      stack.remove(ModDataComponents.GOOGLY_EYES);
+    }
   }
 
   /**
    * Checks if the item has introduced himself.
    */
   public static boolean hasIntroduced(ItemStack stack) {
-    if (!stack.has(ModDataComponents.INTRODUCED))
-      stack.set(ModDataComponents.INTRODUCED, false);
-    return stack.get(ModDataComponents.INTRODUCED);
+    return stack.getOrDefault(ModDataComponents.INTRODUCED, false);
   }
 
   /**

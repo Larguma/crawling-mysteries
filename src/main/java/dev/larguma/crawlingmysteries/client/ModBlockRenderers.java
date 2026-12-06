@@ -14,6 +14,9 @@ public class ModBlockRenderers {
         CookingAltarTier1BlockEntityRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COOKING_ALTAR_TIER_2_BE.get(),
         CookingAltarTier2BlockEntityRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.OCULUS_LENS_BE.get(), OculusLensBlockEntityRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.WATCHER_LECTERN_BE.get(),
+        WatcherLecternBlockEntityRenderer::new);
   }
 
 }

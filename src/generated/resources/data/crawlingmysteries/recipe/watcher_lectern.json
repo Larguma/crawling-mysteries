@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "crawlingmysteries:awakened_eye"
+    },
+    "L": {
+      "item": "minecraft:lectern"
+    },
+    "M": {
+      "item": "crawlingmysteries:mysterious_stone"
+    },
+    "S": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "pattern": [
+    "SES",
+    " L ",
+    "MMM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "crawlingmysteries:watcher_lectern"
+  }
+}

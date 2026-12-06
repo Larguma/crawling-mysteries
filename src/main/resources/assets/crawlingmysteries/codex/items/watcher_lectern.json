@@ -1,0 +1,21 @@
+{
+  "id": "watcher_lectern",
+  "category": "items",
+  "title": "Watcher's Lectern",
+  "subtitle": "Heart of the gaze network",
+  "icon_item": "crawlingmysteries:watcher_lectern",
+  "icon": "textures/block/watcher_lectern.png",
+  "unlock_condition": "HAS_AWAKENED_EYE",
+  "pages": [
+    {
+      "type": "item_showcase",
+      "extra": "crawlingmysteries:watcher_lectern",
+      "content": "A dark-slate pedestal crowned with an Awakened Eye. Right-click to peer through every chained §5Oculus Lens§r and access all seen containers from a single searchable grid.\n\n§6Features§r\n• §bSearch & Filter:§r Search by item name or §d@modid§r, and sort by count, name, or mod.\n• §bQuick-Stack:§r Deposit matching items from your inventory in one click.\n• §bLocate Container:§r Press §e[L]§r on any item to highlight the exact chest(s) holding it through walls."
+    },
+    {
+      "type": "crafting",
+      "extra": "crawlingmysteries:watcher_lectern",
+      "content": "Assembled from a Lectern, §5Mysterious Stone§r, Echo Shards, and an §5Awakened Eye§r."
+    }
+  ]
+}

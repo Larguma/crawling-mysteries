@@ -22,7 +22,11 @@ public class ModBlockTagProvider extends BlockTagsProvider {
   @Override
   protected void addTags(Provider provider) {
     tag(BlockTags.MINEABLE_WITH_PICKAXE)
-        .add(ModBlocks.MYSTERIOUS_STONE.get());
+        .add(ModBlocks.MYSTERIOUS_STONE.get())
+        .add(ModBlocks.COOKING_ALTAR_TIER_1.get())
+        .add(ModBlocks.COOKING_ALTAR_TIER_2.get())
+        .add(ModBlocks.OCULUS_LENS.get())
+        .add(ModBlocks.WATCHER_LECTERN.get());
 
     tag(BlockTags.NEEDS_DIAMOND_TOOL)
         .add(ModBlocks.MYSTERIOUS_STONE.get());

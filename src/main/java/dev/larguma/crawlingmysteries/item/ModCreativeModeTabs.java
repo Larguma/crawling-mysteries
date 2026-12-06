@@ -42,6 +42,8 @@ public class ModCreativeModeTabs {
 
             output.accept(ModBlocks.COOKING_ALTAR_TIER_1.get());
             output.accept(ModBlocks.COOKING_ALTAR_TIER_2.get());
+            output.accept(ModBlocks.OCULUS_LENS.get());
+            output.accept(ModBlocks.WATCHER_LECTERN.get());
           })
           .build());
 

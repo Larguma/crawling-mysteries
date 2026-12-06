@@ -66,16 +66,16 @@ public class ClientSpellCooldownManager {
    */
   public static float getCooldownProgress(Spell spell) {
     if (!isOnCooldown(spell)) {
-      return 0.0f;
+      return 0.0F;
     }
 
     Integer totalTicks = cooldownDurations.get(spell.id());
     if (totalTicks == null || totalTicks <= 0) {
-      return 0.0f;
+      return 0.0F;
     }
 
     long remainingTicks = getRemainingCooldownTicks(spell);
-    return Math.min(1.0f, (float) remainingTicks / totalTicks);
+    return Math.min(1.0F, (float) remainingTicks / totalTicks);
   }
 
   public static void clearCooldown(String spellId) {

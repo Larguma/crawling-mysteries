@@ -12,6 +12,8 @@ import dev.larguma.crawlingmysteries.networking.packet.RequestStatsPacket;
 import dev.larguma.crawlingmysteries.networking.packet.SpellSelectPacket;
 import dev.larguma.crawlingmysteries.networking.packet.SyncUnlockedEntriesPacket;
 import dev.larguma.crawlingmysteries.networking.packet.UnlockCodexEntryPacket;
+import dev.larguma.crawlingmysteries.networking.packet.WatcherStorageActionPacket;
+import dev.larguma.crawlingmysteries.screen.custom.WatcherStorageMenu;
 import dev.larguma.crawlingmysteries.spell.ModSpells;
 import dev.larguma.crawlingmysteries.spell.Spell;
 import dev.larguma.crawlingmysteries.spell.SpellCooldownManager;
@@ -106,6 +108,17 @@ public class ServerPayloadHandler {
       } else if (data.action() == DistilleryActionPacket.Action.STABILIZE) {
         blockEntity.stabilizeNeedle();
       }
+    }
+  }
+
+  /**
+   * Handles Watcher Storage UI actions (grid clicks, quick-stack, locate, rescan).
+   */
+  public static void handleWatcherStorageAction(final WatcherStorageActionPacket data,
+      final IPayloadContext context) {
+    ServerPlayer player = (ServerPlayer) context.player();
+    if (player.containerMenu instanceof WatcherStorageMenu menu && menu.containerId == data.containerId()) {
+      menu.handleClientAction(player, data);
     }
   }
 }

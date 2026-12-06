@@ -33,6 +33,10 @@ public class ModBlocks {
       CookingAltarTier1Block::new, block -> new CookingAltarTier1Item(block, new Item.Properties()));
   public static final DeferredBlock<Block> COOKING_ALTAR_TIER_2 = registerBlock("cooking_altar_tier_2",
       CookingAltarTier2Block::new, block -> new CookingAltarTier2Item(block, new Item.Properties()));
+  public static final DeferredBlock<Block> OCULUS_LENS = registerBlock("oculus_lens",
+      OculusLensBlock::new, block -> new OculusLensItem(block, new Item.Properties()));
+  public static final DeferredBlock<Block> WATCHER_LECTERN = registerBlock("watcher_lectern",
+      WatcherLecternBlock::new, block -> new WatcherLecternItem(block, new Item.Properties()));
 
   // Standard
   public static final DeferredBlock<Block> MYSTERIOUS_STONE = registerBlock("mysterious_stone",
